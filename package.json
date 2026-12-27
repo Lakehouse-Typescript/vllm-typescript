@@ -2,6 +2,14 @@
   "name": "vllm-typescript",
   "version": "0.1.0",
   "description": "Run and serve GGUF and SafeTensors models in TypeScript with continuous batching, paged attention and prefix caching.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lakehouse-Typescript/vllm-typescript.git"
+  },
+  "homepage": "https://github.com/Lakehouse-Typescript/vllm-typescript",
+  "bugs": {
+    "url": "https://github.com/Lakehouse-Typescript/vllm-typescript/issues"
+  },
   "license": "Apache-2.0",
   "type": "module",
   "engines": {
