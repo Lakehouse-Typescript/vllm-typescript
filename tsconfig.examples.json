@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "rootDir": ".",
+    "paths": {
+      "vllm-typescript": ["./src/index.ts"],
+      "vllm-typescript/client": ["./src/client.ts"]
+    }
+  },
+  "include": ["examples/*.mts", "test/types.mts"]
+}

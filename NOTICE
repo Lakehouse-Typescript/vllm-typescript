@@ -1,0 +1,16 @@
+vllm-typescript
+
+The GGUF reader, weight decoders, tokenizer, CPU projection kernels, grammar,
+and portions of the model, sampler and reference checks incorporate work from
+Ollama TypeScript, distributed under the Apache License 2.0.
+https://github.com/Lakehouse-Typescript/ollama-typescript
+Revision 0bc093384e7df9c2af3e665b59b047f8cba0b085
+
+The inference scheduler, cache and API follow the design of vLLM.
+https://github.com/vllm-project/vllm
+Reference revision d0a100c87af832ad97ade60b8ec7610018a08427
+
+SafeTensors header key validation is adapted from PyTorch TypeScript,
+distributed under the Apache License 2.0.
+https://github.com/Lakehouse-Typescript/pytorch-typescript
+Revision aac4806ad1bab7aa23dccee61c99a17b8bd0d64c
