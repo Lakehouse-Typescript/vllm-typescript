@@ -6,7 +6,7 @@
     "type": "git",
     "url": "git+https://github.com/Lakehouse-Typescript/vllm-typescript.git"
   },
-  "homepage": "https://github.com/Lakehouse-Typescript/vllm-typescript",
+  "homepage": "https://github.com/Lakehouse-Typescript/vllm-typescript#readme",
   "bugs": {
     "url": "https://github.com/Lakehouse-Typescript/vllm-typescript/issues"
   },
@@ -51,6 +51,7 @@
     "dist",
     "examples",
     "FEATURES.md",
+    "GUIDE.md",
     "NOTICE"
   ],
   "scripts": {

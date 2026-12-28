@@ -2,7 +2,7 @@
 
 Generate text from GGUF and SafeTensors models in Node.js. Run inference on the CPU or use WebGPU for matrix projections. The engine batches concurrent requests and reuses attention history for shared prefixes.
 
-Node.js 22.15+ · [Features](FEATURES.md) · [Inference and serving guide](GUIDE.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE) · [Notices](NOTICE)
+Node.js 22.15+ · [Quick start](#quick-start) · [Features](https://github.com/Lakehouse-Typescript/vllm-typescript/blob/main/FEATURES.md) · [Inference and serving guide](GUIDE.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE) · [Notices](NOTICE)
 
 ## Quick start
 
