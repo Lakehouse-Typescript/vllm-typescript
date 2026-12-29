@@ -34,3 +34,13 @@ void [content, stream, raw, plain, base64, vector];
 await llm.generate([1, 'two']);
 // @ts-expect-error A streamed response is consumed as an async iterable.
 stream.choices;
+
+const ranking = { query: 'R', documents: ['S', 'R', 'R'] };
+const match: string = (await client.rerank(ranking)).results[0].document.text;
+const compact = await client.rerank({ ...ranking, return_documents: false });
+const position: number = compact.results[0].index;
+// @ts-expect-error Compact responses include just the original index and score.
+compact.results[0].document;
+const ranked = await client.rerank({ ...ranking, return_documents: Math.random() > 0.5 });
+if ('document' in ranked.results[0]) ranked.results[0].document.text;
+void [match, position];

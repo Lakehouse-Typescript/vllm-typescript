@@ -174,15 +174,17 @@ export interface RerankRequest extends InferenceRequest {
   query: string;
   documents: TextInput;
   top_n?: number;
+  /** Include document text in the results. Defaults to true. */
+  return_documents?: boolean;
 }
 export interface RankedDocument {
   index: number;
   document: { text: string };
   relevance_score: number;
 }
-export interface RerankResponse {
+export interface RerankResponse<IncludeText extends boolean = true> {
   id: string;
   model: string;
-  results: RankedDocument[];
+  results: (IncludeText extends true ? RankedDocument : Omit<RankedDocument, 'document'>)[];
   usage: { prompt_tokens: number; total_tokens: number };
 }

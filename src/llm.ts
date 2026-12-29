@@ -10,7 +10,7 @@ import { startExecutor } from './model/executor.js';
 import { inspectModel } from './model/checkpoint.js';
 import { Tokenizer } from './model/tokenizer.js';
 import { Sampler, validateIds } from './sampling.js';
-import { Scheduler } from './scheduler.js';
+import { Scheduler, type Sequence } from './scheduler.js';
 import { GenerationStream } from './stream.js';
 import type {
   CompletionOutput,
@@ -305,17 +305,40 @@ export class LLM {
       Array.isArray(inputs) && inputs.length > 0 && inputs.length <= 1024,
       'Expected 1 to 1024 inputs',
     );
-    this.scheduler.checkCapacity(inputs.length);
+    this.scheduler.checkCapacity(1);
     const results = new Array<EmbeddingOutput>(inputs.length);
-    const sequences = inputs.map((input, i) => {
+    // Group text before tokenizing. For token or mixed batches, compare whole
+    // validated ID sequences as well. Every logical row owns its arrays.
+    const textRows = new Map<string, number[]>();
+    const tokenRows = inputs.every((input) => typeof input === 'string')
+      ? undefined
+      : new Map<string, number[]>();
+    const sequences: Sequence[] = [];
+    for (const [i, input] of inputs.entries()) {
+      const known = typeof input === 'string' && textRows.get(input);
+      if (known) {
+        known.push(i);
+        continue;
+      }
       const ids = this.encode(input, false);
-      return {
+      const key = tokenRows ? ids.join(',') : '';
+      const group = tokenRows?.get(key);
+      const positions = group ?? [];
+      positions.push(i);
+      if (typeof input === 'string') textRows.set(input, positions);
+      if (group) continue;
+      this.scheduler.checkCapacity(sequences.length + 1);
+      tokenRows?.set(key, positions);
+      sequences.push({
         ids,
-        emit(row: Delta | Float32Array) {
-          results[i] = { promptTokenIds: ids, embedding: Array.from(row as Float32Array) };
+        emit(row) {
+          const embedding = Array.from(row as Float32Array);
+          results[i] = { promptTokenIds: ids, embedding };
+          for (let j = 1; j < positions.length; j++)
+            results[positions[j]] = { promptTokenIds: ids.slice(), embedding: embedding.slice() };
         },
-      };
-    });
+      });
+    }
     return new Promise((resolve, reject) => {
       this.scheduler.submit(options.requestId ?? randomUUID(), sequences, options, (error) =>
         error === undefined ? resolve(results) : reject(error),

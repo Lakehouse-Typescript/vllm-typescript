@@ -204,8 +204,17 @@ export class VLLMClient {
   score(input: ScoreRequest, options: CallOptions = {}) {
     return this.json<ScoreResponse>('/score', input, options);
   }
+  rerank(
+    input: RerankRequest & { return_documents: false },
+    options?: CallOptions,
+  ): Promise<RerankResponse<false>>;
+  rerank(
+    input: RerankRequest & { return_documents?: true },
+    options?: CallOptions,
+  ): Promise<RerankResponse>;
+  rerank(input: RerankRequest, options?: CallOptions): Promise<RerankResponse<boolean>>;
   rerank(input: RerankRequest, options: CallOptions = {}) {
-    return this.json<RerankResponse>('/rerank', input, options);
+    return this.json<RerankResponse<boolean>>('/rerank', input, options);
   }
   tokenize(input: TokenizeRequest, options: CallOptions = {}) {
     return this.json<TokenizeResponse>('/tokenize', input, options);

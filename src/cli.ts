@@ -11,6 +11,7 @@ import { check, messageOf } from './errors.js';
 
 const help = `vllm-typescript ${version}
 
+Usage:
   vllm serve MODEL [--host 127.0.0.1] [--port 8000] [--served-model-name NAME]
   vllm generate MODEL "The capital of France is" [--max-tokens 16]
   vllm chat MODEL "What is the capital of France?" [--url http://127.0.0.1:8000]
@@ -23,6 +24,13 @@ MODEL accepts a GGUF file, a SafeTensors directory, or smollm2:135m, qwen2.5:0.5
 The first use of a catalog name downloads and verifies the model.
 Use --url with generate, chat, embed or tokenize to call a running server.
 Prompts can also come from stdin. Set VLLM_API_KEY to enable bearer auth.
+
+General options
+  -h, --help  Show this help
+  --version   Print the installed version
+
+Example:
+  vllm inspect ./model.gguf
 
 Engine options
   --device cpu|webgpu   --threads N   --adapter NAME
@@ -221,6 +229,10 @@ async function main() {
   }
 }
 main().catch((error) => {
-  console.error('vllm: ' + messageOf(error));
+  let message = messageOf(error);
+  if (error instanceof TypeError && 'code' in error && String(error.code).startsWith('ERR_PARSE_ARGS_')) {
+    message = `${message.split('. To specify a positional argument')[0]}\nRun vllm --help for usage.`;
+  }
+  console.error('vllm:', message);
   process.exitCode = 1;
 });

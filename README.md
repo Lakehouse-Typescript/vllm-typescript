@@ -1,12 +1,12 @@
-# vLLM TypeScript — Local LLM inference and model serving
+# vLLM TypeScript
 
-Generate text from GGUF and SafeTensors models in Node.js. Run inference on the CPU or use WebGPU for matrix projections. The engine batches concurrent requests and reuses attention history for shared prefixes.
+Run a language model from a GGUF file or SafeTensors checkpoint in Node.js. Use it from the CLI or serve it over HTTP. The engine batches concurrent requests and reuses attention history when prompts share a prefix. It runs on the CPU with optional WebGPU acceleration for matrix projections.
 
 Node.js 22.15+ · [Quick start](#quick-start) · [Features](https://github.com/Lakehouse-Typescript/vllm-typescript/blob/main/FEATURES.md) · [Inference and serving guide](GUIDE.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE) · [Notices](NOTICE)
 
 ## Quick start
 
-From the source checkout, build the CLI and ask SmolLM2 a question.
+Build the CLI from the repository root and ask SmolLM2 a question. On the first run, the CLI downloads a 271 MB GGUF file, verifies it and caches it in `~/.cache/vllm-typescript` by default.
 
 ```sh
 npm ci
@@ -14,17 +14,17 @@ npm run build
 node dist/cli.js chat smollm2:135m "What is the capital of France?" --max-tokens 8
 ```
 
-The first run downloads a 271 MB GGUF file, verifies it and saves it in `~/.cache/vllm-typescript`. Look for `Paris` in the response. To use local weights, replace `smollm2:135m` with a GGUF file or a SafeTensors checkpoint directory.
+A typical reply mentions Paris. If you already have model weights, use the path to a GGUF file or a SafeTensors checkpoint directory in place of `smollm2:135m`.
 
 ## Serve the model
 
-Start a loopback server with the model name `local`.
+Reuse the cached model and serve it on your machine under the name `local`.
 
 ```sh
 node dist/cli.js serve smollm2:135m --served-model-name local
 ```
 
-In a second terminal, ask the running server for a reply.
+In a second terminal, send a prompt to `local` on port 8000.
 
 ```sh
 node dist/cli.js chat local "Name a city in France." --url http://127.0.0.1:8000

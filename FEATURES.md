@@ -50,14 +50,27 @@ A stream pauses further scheduling once its queue reaches 32 events. A batch alr
 | `POST /v1/completions` | `complete()` | Text or token-ID prompts, single or batched |
 | `POST /v1/embeddings` | `embeddings()` | Float vectors or little-endian float32 in base64 |
 | `POST /score` | `score()` | Cosine similarity for one query or one per document |
-| `POST /rerank` | `rerank()` | Descending scores, original indices and optional `top_n` |
+| `POST /rerank` | `rerank()` | Descending scores, original indices, `top_n` and `return_documents` |
 | `POST /tokenize` | `tokenize()` | Token IDs, count and optional vocabulary strings |
 | `POST /detokenize` | `detokenize()` | Decoded text |
 | `GET /metrics` | HTTP GET | Prometheus counters and gauges |
 
 The server binds to `127.0.0.1:8000` by default. `startServer(llm, { port: 0 })` selects a free port and returns `url`, `port` and `close()`. Close the server and then the caller-owned model. Use an API key, TLS termination and deployment-level rate limits for shared access. The JSON request limit defaults to 1 MiB. The client surfaces HTTP errors as `VLLMError` with `status`, `type` and an optional `param`.
 
-The scoring routes also accept `/v1/score`, `/v1/rerank` and `/v2/rerank`. With an embedding model, use `client.rerank({ query: 'a dog', documents: ['a puppy', 'a train'], top_n: 1 })` to return the closest document. A shared query is encoded once.
+The scoring routes also accept `/v1/score`, `/v1/rerank` and `/v2/rerank`. With an embedding model, use `client.rerank({ query: 'a dog', documents: ['a puppy', 'a train'], top_n: 1 })` to return the closest document. Scores use cosine similarity on the stored vectors. Equal scores keep their input order. Document text is included by default. For a LiteLLM request that already has the documents, pass `return_documents: false` to receive each original index and score.
+
+```ts
+const documents = ['Rail timetable', 'Refund policy', 'Refund policy'];
+const { results } = await client.rerank({
+  query: 'Refund policy',
+  documents,
+  top_n: 2,
+  return_documents: false,
+});
+for (const hit of results) console.log(hit.index, documents[hit.index], hit.relevance_score);
+```
+
+Within a request, repeated text or identical token sequences share one model evaluation. Each position retains its own output arrays and counts toward API token usage. `llm.stats().promptTokens` counts the sequences actually scheduled, in tokens. The scheduler checks queue capacity against distinct sequences. Each embedding request accepts up to 1,024 inputs.
 
 ### Generation
 
