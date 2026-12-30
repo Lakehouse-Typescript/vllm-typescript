@@ -9,16 +9,22 @@ import { downloadModel, isModelName } from './models.js';
 import { inspectModel } from './model/checkpoint.js';
 import { check, messageOf } from './errors.js';
 
+const invokedName = process.argv[1]?.split(/[\\/]/).pop();
+const cliName =
+  invokedName === 'vllm-ts' || invokedName === 'vllm-typescript'
+    ? invokedName
+    : 'vllm';
+
 const help = `vllm-typescript ${version}
 
 Usage:
-  vllm serve MODEL [--host 127.0.0.1] [--port 8000] [--served-model-name NAME]
-  vllm generate MODEL "The capital of France is" [--max-tokens 16]
-  vllm chat MODEL "What is the capital of France?" [--url http://127.0.0.1:8000]
-  vllm embed MODEL "Hello world"
-  vllm tokenize MODEL "Hello world"
-  vllm inspect MODEL
-  vllm pull MODEL [--download-dir PATH]
+  ${cliName} serve MODEL [--host 127.0.0.1] [--port 8000] [--served-model-name NAME]
+  ${cliName} generate MODEL "The capital of France is" [--max-tokens 16]
+  ${cliName} chat MODEL "What is the capital of France?" [--url http://127.0.0.1:8000]
+  ${cliName} embed MODEL "Hello world"
+  ${cliName} tokenize MODEL "Hello world"
+  ${cliName} inspect MODEL
+  ${cliName} pull MODEL [--download-dir PATH]
 
 MODEL accepts a GGUF file, a SafeTensors directory, or smollm2:135m, qwen2.5:0.5b, all-minilm.
 The first use of a catalog name downloads and verifies the model.
@@ -30,7 +36,7 @@ General options
   --version   Print the installed version
 
 Example:
-  vllm inspect ./model.gguf
+  ${cliName} inspect ./model.gguf
 
 Engine options
   --device cpu|webgpu   --threads N   --adapter NAME
@@ -87,8 +93,8 @@ async function main() {
   if (v.version || command === 'version') return console.log(version);
   if (v.help || !command || command === 'help') return console.log(help);
   const commands = ['serve', 'pull', 'inspect', 'chat', 'generate', 'embed', 'tokenize'];
-  check(commands.includes(command), 'Unknown command. Run vllm --help');
-  check(model, 'Provide a model path or catalog name. Run vllm --help');
+  check(commands.includes(command), `Unknown command. Run ${cliName} --help`);
+  check(model, `Provide a model path or catalog name. Run ${cliName} --help`);
   const interactive = ['chat', 'generate', 'embed', 'tokenize'].includes(command);
   check(interactive || (!words.length && !v.url), 'Unexpected arguments for ' + command);
   check(
@@ -231,8 +237,8 @@ async function main() {
 main().catch((error) => {
   let message = messageOf(error);
   if (error instanceof TypeError && 'code' in error && String(error.code).startsWith('ERR_PARSE_ARGS_')) {
-    message = `${message.split('. To specify a positional argument')[0]}\nRun vllm --help for usage.`;
+    message = `${message.split('. To specify a positional argument')[0]}\nRun ${cliName} --help for usage.`;
   }
-  console.error('vllm:', message);
+  console.error(`${cliName}:`, message);
   process.exitCode = 1;
 });

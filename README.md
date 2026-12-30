@@ -2,7 +2,7 @@
 
 Run a language model from a GGUF file or SafeTensors checkpoint in Node.js. Use it from the CLI or serve it over HTTP. The engine batches concurrent requests and reuses attention history when prompts share a prefix. It runs on the CPU with optional WebGPU acceleration for matrix projections.
 
-Node.js 22.15+ · [Quick start](#quick-start) · [Features](https://github.com/Lakehouse-Typescript/vllm-typescript/blob/main/FEATURES.md) · [Inference and serving guide](GUIDE.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE) · [Notices](NOTICE)
+Node.js 22.15+ · [Quick start](#quick-start) · [CLI](#command-line) · [Features](https://github.com/Lakehouse-Typescript/vllm-typescript/blob/main/FEATURES.md) · [Inference and serving guide](GUIDE.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE) · [Notices](NOTICE)
 
 ## Quick start
 
@@ -31,5 +31,11 @@ node dist/cli.js chat local "Name a city in France." --url http://127.0.0.1:8000
 ```
 
 The HTTP base URL is `http://127.0.0.1:8000/v1`. Press Ctrl+C in the first terminal to stop the server.
+
+## Command line
+
+After `npm run build`, use `node dist/cli.js --help` for options or `node dist/cli.js --version` to check the version. The installed command is `vllm`.
+
+Use `node dist/cli.js inspect smollm2:135m` to review the model after the first download. The [streaming example](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs/blob/main/docs/guides/independent-packages.md#stream-a-chat-response) checks that a client can reconstruct a multilingual reply one byte at a time.
 
 [Choose a model](GUIDE.md#select-a-model) · [Generate in TypeScript](GUIDE.md#generate-in-typescript) · [Stream a response](GUIDE.md#stream-a-chat-response) · [WebGPU](GUIDE.md#use-webgpu) · [Offline example](examples/offline.mts)
