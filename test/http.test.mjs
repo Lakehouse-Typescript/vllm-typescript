@@ -97,6 +97,31 @@ test('streaming token offsets match the full response while a potential stop buf
   );
 });
 
+test('text score offsets count split characters separately for each batched choice', async (t) => {
+  const { client } = await serve(t);
+  // Each byte is a separate token in this model, including the JSON quotes.
+  const value = 'àộ🌊x';
+  const request = {
+    prompt: ['one', 'two'],
+    n: 2,
+    max_tokens: 16,
+    temperature: 0,
+    logprobs: 1,
+    response_format: { type: 'json_schema', json_schema: { name: 'label', schema: { const: value } } },
+  };
+  const expected = [0, 1, 1, 2, 2, 2, 3, 3, 3, 3, 4, 5];
+  const full = await client.complete(request);
+  const chunks = await Array.fromAsync(await client.complete({ ...request, stream: true }));
+  assert.equal(full.choices.length, 4);
+  for (const choice of full.choices) {
+    const parts = chunks.flatMap((chunk) => chunk.choices).filter((c) => c.index === choice.index);
+    assert.equal(choice.text, JSON.stringify(value));
+    assert.equal(parts.map((p) => p.text).join(''), choice.text);
+    assert.deepEqual(choice.logprobs.text_offset, expected);
+    assert.deepEqual(parts.flatMap((p) => p.logprobs.text_offset), expected);
+  }
+});
+
 test('chat SSE reports roles, token scores, stop reasons and optional final usage', async (t) => {
   const { client } = await serve(t);
   const p = {

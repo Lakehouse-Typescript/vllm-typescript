@@ -104,7 +104,12 @@ function sampling(body: GenerationRequest, chat: boolean): SamplingParams {
   };
 }
 
-function textScores(part: Delta, cursor: { offset: number }) {
+interface TextCursor {
+  offset: number;
+  decoder?: TextDecoder;
+}
+
+function textScores(part: Delta, cursor: TextCursor) {
   if (!part.logprobs) return null;
   const rows = part.logprobs;
   return {
@@ -114,9 +119,12 @@ function textScores(part: Delta, cursor: { offset: number }) {
       Object.fromEntries([...row.top_logprobs, row].map((t) => [t.token, t.logprob])),
     ),
     text_offset: rows.map((row) => {
-      // Stop matching can hold visible text while scores continue to arrive.
+      // Token text may contain a replacement character for a partial UTF-8
+      // sequence. Count each code point once, when its last byte arrives.
       const start = cursor.offset;
-      cursor.offset += Array.from(row.token).length;
+      cursor.decoder ??= new TextDecoder();
+      const text = cursor.decoder.decode(Uint8Array.from(row.bytes), { stream: true });
+      cursor.offset += Array.from(text).length;
       return start;
     }),
   };
@@ -224,7 +232,7 @@ export async function completion(
     total_tokens: promptTokens + generated,
     prompt_tokens_details: { cached_tokens: cached },
   });
-  const cursors = new Map<number, { offset: number }>();
+  const cursors = new Map<number, TextCursor>();
   function choice(part: Delta, index: number) {
     const promptIndex = Math.floor(index / n);
     const first = !cursors.has(index);

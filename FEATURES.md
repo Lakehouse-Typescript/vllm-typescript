@@ -78,6 +78,8 @@ Use camelCase with the offline library and snake_case with HTTP. Generation supp
 
 Streaming uses server-sent events ending with `[DONE]`. Set `stream_options.include_usage` for a final usage event, `return_token_ids` for token IDs and `X-Request-Id` to correlate requests. Usage counts prompt tokens once per prompt and generated tokens across choices. A stop string can suppress visible text while its tokens still count toward usage.
 
+Text completions with `logprobs` report `text_offset` in Unicode code points for each choice. Tokens that share a UTF-8 character have the same starting offset in streamed and buffered responses. Chat scores include the original token bytes in `logprobs.content`.
+
 ### Structured outputs and calls
 
 Use `structured_outputs.choice` for exact strings, `structured_outputs.json` for a schema, or `response_format` with `json_schema` or `json_object`. The decoder checks candidate token bytes against the grammar. Supported constraints include object properties, required keys, array and string lengths, enums, constants, unions, local references and integer ranges of up to 1,024 values. A `length` finish can carry a partial value. Check the finish reason before parsing. See the [JSON example](examples/structured.mts).
