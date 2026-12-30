@@ -63,7 +63,10 @@
     "bench": "npm run build && node scripts/benchmark.mjs",
     "prepack": "npm run build",
     "test:hf": "npm run build && node --test test/hf.integration.mjs",
-    "test:package": "npm run build && node scripts/smoke.mjs"
+    "test:package": "npm run build && node scripts/smoke.mjs",
+    "lint": "node scripts/lint.mjs",
+    "lint:folders": "node scripts/lint.mjs --folders",
+    "lint:code": "oxlint . --disable-nested-config --format unix"
   },
   "peerDependencies": {
     "webgpu": ">=0.4"
@@ -75,6 +78,7 @@
   },
   "devDependencies": {
     "@types/node": ">=22",
+    "oxlint": ">=1.95.0",
     "typescript": ">=5.9",
     "webgpu": ">=0.4"
   }
