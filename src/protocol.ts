@@ -105,10 +105,10 @@ interface BaseChoice {
   token_ids?: number[];
   prompt_token_ids?: number[];
 }
-interface ChatChoice extends BaseChoice {
+export interface ChatChoice extends BaseChoice {
   logprobs?: { content: Logprob[] } | null;
 }
-interface TextChoice extends BaseChoice {
+export interface TextChoice extends BaseChoice {
   text: string;
   logprobs?: {
     tokens: string[];
