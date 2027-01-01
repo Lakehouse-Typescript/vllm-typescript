@@ -1,5 +1,7 @@
 # Compatibility and operating guide
 
+[Project overview](README.md) · [Quick start](README.md#quick-start) · [CLI](README.md#command-line) · [Guide](GUIDE.md)
+
 This independent TypeScript implementation follows the [vLLM scheduling design](https://docs.vllm.ai/en/stable/configuration/optimization/) and [prefix cache design](https://docs.vllm.ai/en/stable/design/prefix_caching/). The supported scope is single-machine inference with a model worker, an HTTP server, a CLI and a Fetch client.
 
 ## Model execution

@@ -55,6 +55,7 @@
     "NOTICE"
   ],
   "scripts": {
+    "cli": "node dist/cli.js",
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.examples.json",
     "test": "npm run build && node --test test/*.test.mjs",

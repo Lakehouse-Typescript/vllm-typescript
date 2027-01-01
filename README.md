@@ -6,7 +6,7 @@ Node.js 22.15+ · [Quick start](#quick-start) · [Install from source](#install-
 
 ## Quick start
 
-Build the CLI from the repository root and ask SmolLM2 a question. On the first run, the CLI downloads a 271 MB GGUF file, verifies it and caches it in `~/.cache/vllm-typescript` by default.
+Ask SmolLM2 for the capital of France and check the generated reply. Build the CLI from the repository root. On the first run, the CLI downloads a 271 MB GGUF file, verifies it and caches it in `~/.cache/vllm-typescript` by default.
 
 ```sh
 npm ci
@@ -42,7 +42,18 @@ Use `node dist/cli.js inspect smollm2:135m` to review the model after the first 
 
 ## Install from source
 
-From the repository root, install this checkout in a temporary project. The last command prints the version of the installed `vllm` CLI.
+### Run the local CLI
+
+After `npm install` and `npm run build` in the repository root, use these commands to see the options and version for `vllm`.
+
+```sh
+npm run --silent cli -- --help
+npm run --silent cli -- --version
+```
+
+### Test the npm archive
+
+Pack the checkout and install the archive in a temporary project. The final command prints the version of `vllm` from that project.
 
 ```sh
 npm install

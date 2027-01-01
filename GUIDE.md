@@ -1,6 +1,8 @@
 # vLLM TypeScript — Inference and serving guide
 
-[Project and setup](README.md)
+[Project overview](README.md) · [Quick start](README.md#quick-start) · [CLI](README.md#command-line) · [Features](FEATURES.md)
+
+[Send an HTTP request](#send-an-http-request) · [Generate in TypeScript](#generate-in-typescript) · [Stream a chat response](#stream-a-chat-response) · [Select a model](#select-a-model) · [Use WebGPU](#use-webgpu) · [Guides](#guides) · [Development](#development)
 
 ## Send an HTTP request
 
