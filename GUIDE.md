@@ -47,9 +47,10 @@ The client-only entry point uses Fetch and Web Streams. Pass either the server r
 ```ts
 import { VLLMClient } from 'vllm-typescript/client';
 
+const apiKey = process.env.VLLM_API_KEY;
 const client = new VLLMClient({
   baseURL: 'http://127.0.0.1:8000/v1',
-  apiKey: process.env.VLLM_API_KEY,
+  ...(apiKey && { apiKey }),
 });
 const stream = await client.chat({
   model: 'local',
