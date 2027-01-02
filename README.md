@@ -1,4 +1,4 @@
-# vLLM TypeScript
+# vLLM TypeScript - Serve GGUF and SafeTensors models with batched inference
 
 Run a language model from a GGUF file or SafeTensors checkpoint in Node.js. Use it from the CLI or serve it over HTTP. The engine batches concurrent requests and reuses attention history when prompts share a prefix. It runs on the CPU with optional WebGPU acceleration for matrix projections.
 
